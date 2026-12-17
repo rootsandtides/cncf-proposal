@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roots &amp; Tides | CNCF Discovery Assessment Proposal</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+
+  <!-- Editorial Typography: Playfair Display (classic serif) + Inter (clean sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D2B3E',
+            cream: '#F7F4EF',
+            teal: '#1B6B7A',
+            terracotta: '#D95D39',
+            slate: '#526573',
+            ink: '#162129',
+            rule: '#E4DFD5'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #EAE5DC;
+      color: #162129;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      text-wrap: balance;
+    }
+
+    p, li, span, div {
+      text-wrap: pretty;
+    }
+
+    /* Presentation Stage */
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 14px 78px 14px;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(27, 107, 122, 0.06), transparent 46%),
+        radial-gradient(circle at 84% 86%, rgba(217, 93, 57, 0.06), transparent 46%),
+        #EAE5DC;
+      overflow: hidden;
+    }
+
+    /* Responsive 16:9 Frame */
+    #viewport-frame {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Logical 1280x720 Slide Canvas */
+    #slide-scaler {
+      position: relative;
+      flex: 0 0 1280px;
+      width: 1280px;
+      height: 720px;
+      aspect-ratio: 16 / 9;
+      transform-origin: center center;
+      box-shadow: 0 24px 60px rgba(13, 43, 62, 0.16), 0 4px 16px rgba(13, 43, 62, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #F7F4EF;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      aspect-ratio: 16 / 9;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+      transform: translateY(6px);
+      overflow: hidden;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Overview Grid Drawer */
+    #overview-drawer {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .overview-thumb {
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .overview-thumb:hover {
+      transform: translateY(-2px);
+    }
+
+    #overview-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    #overview-scroll::-webkit-scrollbar-thumb {
+      background: rgba(247, 244, 239, 0.25);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" aria-label="Roots and Tides CNCF Discovery Assessment Proposal">
+    <div id="viewport-frame">
+      <div id="slide-scaler" role="region" aria-roledescription="slide" aria-label="Presentation Deck">
+
+        <!-- ===================================================================
+             SLIDE 1: COVER: Split Editorial Layout (60% Warm Cream / 40% Navy)
+             =================================================================== -->
+        <section class="slide is-active bg-cream text-navy flex flex-row items-stretch" data-slide="1" aria-label="Slide 1 of 11: Cover">
+          <!-- Left Panel (60%, Warm Cream) -->
+          <div class="w-[60%] flex flex-col justify-center px-16 py-14 pr-12">
+            <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-terracotta mb-6 m-0">
+              PROPOSAL &middot; CAYMAN NATIONAL CULTURAL FOUNDATION
+            </p>
+            <h1 class="font-serif text-[66px] font-bold leading-[1.06] tracking-[-0.02em] text-navy m-0">
+              The National<br />Cultural Campus
+            </h1>
+            <p class="font-sans text-[25px] font-medium leading-[1.35] text-teal mt-5 mb-0">
+              Discovery Assessment Proposal
+            </p>
+
+            <!-- Short Terracotta Divider Line -->
+            <div class="w-16 h-[3.5px] bg-terracotta rounded-full my-9"></div>
+
+            <!-- Footer & Tagline -->
+            <div class="space-y-2">
+              <p class="text-[19px] font-semibold text-navy tracking-[-0.01em] m-0">
+                Roots &amp; Tides &nbsp;|&nbsp; December 2026
+              </p>
+              <p class="text-[18px] font-normal text-slate m-0">
+                Local relationships, global resources, real solutions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Panel (40%, Deep Coastal Navy + Concentric Silver-Thatch Diamond & Tide Waves) -->
+          <div class="w-[40%] bg-navy flex items-center justify-center overflow-hidden">
+            <svg
+              viewBox="0 0 512 720"
+              width="512"
+              height="720"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Concentric silver-thatch diamond geometry and coastal tide waves"
+              class="w-full h-full block"
+            >
+              <!-- Upper Half: Concentric Silver-Thatch Diamond Lines + Terracotta Center Dot -->
+              <g stroke-linecap="round">
+                <line x1="256" y1="0" x2="256" y2="430" stroke="#7EC4D0" stroke-opacity="0.14" stroke-width="1" />
+                <line x1="46" y1="20" x2="466" y2="440" stroke="#7EC4D0" stroke-opacity="0.12" stroke-width="1" />
+                <line x1="466" y1="20" x2="46" y2="440" stroke="#7EC4D0" stroke-opacity="0.12" stroke-width="1" />
+
+                <polygon points="256,52 434,230 256,408 78,230" stroke="#1B6B7A" stroke-opacity="0.85" stroke-width="1.5" fill="none" />
+                <polygon points="256,102 384,230 256,358 128,230" stroke="#7EC4D0" stroke-opacity="0.34" stroke-width="1.25" fill="none" />
+                <polygon points="256,152 334,230 256,308 178,230" stroke="#7EC4D0" stroke-opacity="0.62" stroke-width="1.25" fill="none" />
+
+                <circle cx="256" cy="230" r="15" stroke="#D95D39" stroke-opacity="0.6" stroke-width="1.4" fill="none" />
+                <circle cx="256" cy="230" r="5.5" fill="#D95D39" />
+              </g>
+
+              <!-- Lower Half: Subtle Layered Teal Tide-Wave Curves -->
+              <g stroke-linecap="round">
+                <path d="M -12 442 C 110 392, 285 488, 524 430" stroke="#7EC4D0" stroke-opacity="0.46" stroke-width="1.5" fill="none" />
+                <path d="M -12 484 C 122 432, 298 530, 524 472" stroke="#1B6B7A" stroke-opacity="0.92" stroke-width="2" fill="none" />
+                <path d="M -12 528 C 134 474, 310 574, 524 516" stroke="#7EC4D0" stroke-opacity="0.34" stroke-width="1.5" fill="none" />
+                <path d="M -12 574 C 146 518, 322 620, 524 562" stroke="#1B6B7A" stroke-opacity="0.85" stroke-width="2" fill="none" />
+                <path d="M -12 622 C 158 564, 334 668, 524 610" stroke="#7EC4D0" stroke-opacity="0.24" stroke-width="1.5" fill="none" />
+                <path d="M -12 670 C 170 612, 346 716, 524 658" stroke="#1B6B7A" stroke-opacity="0.72" stroke-width="2" fill="none" />
+                <path d="M -12 694 C 175 642, 355 734, 524 684 L 524 732 L -12 732 Z" fill="#1B6B7A" fill-opacity="0.36" />
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 2: THE WINDOW
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="2" aria-label="Slide 2 of 11: The Window">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            THE WINDOW
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] m-0">
+            The 2027 Strategic Inflection Point
+          </h2>
+
+          <div class="flex-1 flex flex-col items-center justify-center text-center">
+            <p class="font-serif text-[122px] font-bold leading-none text-terracotta tracking-[-0.03em] m-0">
+              12 Months
+            </p>
+            <div class="w-16 h-1 bg-teal rounded-full my-8"></div>
+            <p class="text-[23px] font-medium leading-[1.45] text-navy max-w-[780px] m-0">
+              As the National Culture Policy renews and the Strategic Redirection concludes in December 2027.
+            </p>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 3: VERIFIED 2025 PROGRESS (Left Bullets + Right Clean Edge-to-Edge Photo)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="3" aria-label="Slide 3 of 11: Verified 2025 Progress">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            VERIFIED 2025 PROGRESS
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-7 m-0">
+            Programming Momentum Is Real
+          </h2>
+
+          <div class="flex-1 flex flex-row items-center gap-10">
+            <!-- Left Side: 4 Clean Stacked Items -->
+            <ul class="flex-1 list-none p-0 m-0 space-y-5">
+              <li class="bg-white rounded-xl px-6 py-4 border border-rule text-[20px] leading-[1.45] text-ink">
+                <strong class="font-bold text-teal">103 Rental Nights:</strong> Harquail Theatre utilization surged in 2025.
+              </li>
+              <li class="bg-white rounded-xl px-6 py-4 border border-rule text-[20px] leading-[1.45] text-ink">
+                <strong class="font-bold text-teal">12+ Partner Companies:</strong> Creative Partnership Programme actively thriving.
+              </li>
+              <li class="bg-white rounded-xl px-6 py-4 border border-rule text-[20px] leading-[1.45] text-ink">
+                <strong class="font-bold text-teal">140+ Heritage Items:</strong> Miss Lassie collection catalogued with school guides.
+              </li>
+              <li class="bg-white rounded-xl px-6 py-4 border border-rule text-[20px] leading-[1.45] text-ink">
+                <strong class="font-bold text-teal">Expanded Festivals:</strong> Cayfest, Gimistory, and Red Sky at Night.
+              </li>
+            </ul>
+
+            <!-- Right Side: Edge-to-Edge Rounded Photo with Inline SVG Architectural Fallback -->
+            <div class="w-[500px] h-[440px] shrink-0 rounded-2xl overflow-hidden bg-navy relative shadow-sm">
+              <!-- Inline SVG Fallback (modern Caribbean cultural theatre by the water) -->
+              <svg
+                id="fallback-theatre"
+                viewBox="0 0 500 440"
+                width="500"
+                height="440"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-full h-full block"
+                aria-label="Modern Caribbean cultural theatre by the water"
+              >
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1B6B7A" />
+                    <stop offset="65%" stop-color="#7EC4D0" />
+                    <stop offset="100%" stop-color="#E8F3F5" />
+                  </linearGradient>
+                  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0D2B3E" />
+                    <stop offset="100%" stop-color="#1B6B7A" />
+                  </linearGradient>
+                </defs>
+                <rect width="500" height="310" fill="url(#skyGrad)" />
+                <circle cx="400" cy="78" r="32" fill="#F7F4EF" fill-opacity="0.7" />
+                <!-- Theatre Roof & Fly Tower -->
+                <polygon points="90,145 215,92 215,180 90,180" fill="#1B6B7A" />
+                <polygon points="75,180 395,180 395,290 75,290" fill="#F7F4EF" />
+                <polygon points="75,180 395,180 380,165 90,165" fill="#D5D0C5" />
+                <!-- Glass Entrance Bays -->
+                <rect x="195" y="210" width="38" height="80" rx="3" fill="#0D2B3E" />
+                <rect x="252" y="210" width="38" height="80" rx="3" fill="#0D2B3E" />
+                <rect x="309" y="210" width="38" height="80" rx="3" fill="#0D2B3E" />
+                <!-- Lawn & Waterfront -->
+                <rect x="0" y="290" width="500" height="34" fill="#3D7A5A" />
+                <rect x="0" y="324" width="500" height="116" fill="url(#waterGrad)" />
+                <!-- Subtle Water Reflections -->
+                <line x1="70" y1="352" x2="210" y2="352" stroke="#7EC4D0" stroke-opacity="0.35" stroke-width="2" />
+                <line x1="250" y1="376" x2="410" y2="376" stroke="#7EC4D0" stroke-opacity="0.28" stroke-width="2" />
+                <line x1="120" y1="402" x2="310" y2="402" stroke="#F7F4EF" stroke-opacity="0.22" stroke-width="1.5" />
+                <!-- Poinciana Coral Accent Foliage -->
+                <circle cx="458" cy="245" r="44" fill="#D95D39" fill-opacity="0.92" />
+                <circle cx="425" cy="268" r="28" fill="#D95D39" fill-opacity="0.82" />
+              </svg>
+              <img
+                src="https://artscayman.org/wp-content/uploads/2026/07/Early-harquail-theatre-image-wirh-Al-Ebanks-scupltures-768x459.jpg"
+                alt="F.J. Harquail Theatre exterior in Grand Cayman"
+                class="absolute inset-0 w-full h-full object-cover block"
+                onerror="this.style.display='none';"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 4: 2025 ANNUAL REPORT SNAPSHOT (4 Metric Cards + Navy Takeaway)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="4" aria-label="Slide 4 of 11: 2025 Annual Report Snapshot">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            2025 ANNUAL REPORT SNAPSHOT
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-7 m-0">
+            Programming Outgrew the Funding Model
+          </h2>
+
+          <div class="flex-1 flex flex-col justify-center gap-7">
+            <!-- 4-Column Metric Grid (Data Only) -->
+            <div class="grid grid-cols-4 gap-5">
+              <!-- Card 1 -->
+              <div class="bg-white rounded-2xl p-6 border border-rule flex flex-col justify-between min-h-[260px]">
+                <div>
+                  <p class="text-[12px] font-bold tracking-[0.14em] uppercase text-teal mb-3 m-0">
+                    GOVERNMENT FUNDING
+                  </p>
+                  <p class="font-serif text-[52px] font-bold text-navy leading-none m-0">
+                    1.16M
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-rule/70">
+                  <p class="text-[18px] font-semibold text-ink mb-1 m-0">
+                    Annual CIG Grant
+                  </p>
+                  <p class="text-[15px] text-slate m-0">
+                    Flat for three years
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="bg-white rounded-2xl p-6 border border-rule flex flex-col justify-between min-h-[260px]">
+                <div>
+                  <p class="text-[12px] font-bold tracking-[0.14em] uppercase text-teal mb-3 m-0">
+                    EARNED REVENUE
+                  </p>
+                  <p class="font-serif text-[52px] font-bold text-navy leading-none m-0">
+                    206K
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-rule/70">
+                  <p class="text-[18px] font-semibold text-ink mb-1 m-0">
+                    Venue Income
+                  </p>
+                  <p class="text-[15px] text-slate m-0">
+                    Rentals, shows, bar
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card 3 (Terracotta Accent Border) -->
+              <div class="bg-white rounded-2xl p-6 border-2 border-terracotta flex flex-col justify-between min-h-[260px]">
+                <div>
+                  <p class="text-[12px] font-bold tracking-[0.14em] uppercase text-terracotta mb-3 m-0">
+                    OPERATING GAP
+                  </p>
+                  <p class="font-serif text-[52px] font-bold text-terracotta leading-none m-0">
+                    482K
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-rule/70">
+                  <p class="text-[18px] font-semibold text-ink mb-1 m-0">
+                    2025 Net Deficit
+                  </p>
+                  <p class="text-[15px] text-slate m-0">
+                    After investment income
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card 4 (Teal Accent Border) -->
+              <div class="bg-white rounded-2xl p-6 border-2 border-teal flex flex-col justify-between min-h-[260px]">
+                <div>
+                  <p class="text-[12px] font-bold tracking-[0.14em] uppercase text-teal mb-3 m-0">
+                    KEY DRIVER
+                  </p>
+                  <p class="font-serif text-[52px] font-bold text-teal leading-none m-0">
+                    153K
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-rule/70">
+                  <p class="text-[18px] font-semibold text-ink mb-1 m-0">
+                    Missed Fundraising
+                  </p>
+                  <p class="text-[15px] text-slate m-0">
+                    Part of the 482K gap
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deep Navy Bottom Takeaway Banner -->
+            <div class="bg-navy text-white rounded-2xl px-8 py-5 flex items-center justify-center text-center shadow-sm">
+              <p class="text-[19px] font-medium tracking-[-0.01em] text-white m-0">
+                Stronger private giving and communications capacity is the bridge that lets CNCF&apos;s momentum scale.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 5: CAMPUS STATUS (Two-Column Comparison Cards)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="5" aria-label="Slide 5 of 11: Campus Status">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            CAMPUS STATUS
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-8 m-0">
+            Campus Ambition vs. Reality
+          </h2>
+
+          <div class="flex-1 flex flex-row items-stretch gap-8">
+            <!-- Left Card: Existing Site: Funded -->
+            <div class="flex-1 bg-white rounded-2xl p-9 border border-rule flex flex-col justify-center">
+              <h3 class="font-serif text-[28px] font-bold text-teal mb-6 m-0">
+                Existing Site: Funded
+              </h3>
+              <ul class="list-none p-0 m-0 space-y-5">
+                <li class="text-[20px] leading-[1.45] text-ink">
+                  <strong class="font-bold text-navy">3.15M Bequest:</strong> Restricted to existing Harquail site.
+                </li>
+                <li class="text-[20px] leading-[1.45] text-ink">
+                  <strong class="font-bold text-navy">Core Upgrades:</strong> Storm, sewerage, Studio Theatre, rehearsal rooms.
+                </li>
+                <li class="text-[20px] leading-[1.45] text-ink">
+                  <strong class="font-bold text-navy">Scope Limit:</strong> Essential maintenance, not a campus build.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right Card: New Campus: Pre-Funding -->
+            <div class="flex-1 bg-white rounded-2xl p-9 border border-rule flex flex-col justify-center">
+              <h3 class="font-serif text-[28px] font-bold text-terracotta mb-6 m-0">
+                New Campus: Pre-Funding
+              </h3>
+              <ul class="list-none p-0 m-0 space-y-5">
+                <li class="text-[20px] leading-[1.45] text-ink">
+                  <strong class="font-bold text-navy">Feasibility Stage:</strong> Joint Steering Committee with National Gallery.
+                </li>
+                <li class="text-[20px] leading-[1.45] text-ink">
+                  <strong class="font-bold text-navy">Commercial Gap:</strong> No donor pitch or campaign yet.
+                </li>
+                <li class="text-[20px] leading-[1.45] text-ink">
+                  <strong class="font-bold text-navy">Destination Model:</strong> Turning buildings into a living cultural destination.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 6: OUR POSITIONING (Left Edge-to-Edge Woven Thatch + Right 3 Points)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="6" aria-label="Slide 6 of 11: Our Positioning">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            OUR POSITIONING
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-7 m-0">
+            Built to Support Your Leadership
+          </h2>
+
+          <div class="flex-1 flex flex-row items-center gap-10">
+            <!-- Left Side: Edge-to-Edge Rounded Woven Silver-Thatch Visual with Inline SVG Fallback -->
+            <div class="w-[480px] h-[440px] shrink-0 rounded-2xl overflow-hidden bg-navy relative shadow-sm">
+              <!-- Inline SVG Fallback: Crisp Woven Cayman Silver-Thatch Pattern -->
+              <svg
+                viewBox="0 0 480 440"
+                width="480"
+                height="440"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-full h-full block"
+                aria-label="Woven Cayman silver-thatch craft pattern"
+              >
+                <defs>
+                  <pattern id="silverThatchFallback" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                    <rect width="48" height="48" fill="#D9C7A7" />
+                    <rect x="0" y="0" width="24" height="24" fill="#E8DAC0" />
+                    <rect x="24" y="24" width="24" height="24" fill="#E8DAC0" />
+                    <rect x="24" y="0" width="24" height="24" fill="#C7B18E" />
+                    <rect x="0" y="24" width="24" height="24" fill="#C7B18E" />
+                    <line x1="0" y1="6" x2="48" y2="6" stroke="#B29974" stroke-width="1" stroke-opacity="0.55" />
+                    <line x1="0" y1="12" x2="48" y2="12" stroke="#F6EFE2" stroke-width="0.9" stroke-opacity="0.6" />
+                    <line x1="0" y1="18" x2="48" y2="18" stroke="#A68B66" stroke-width="1" stroke-opacity="0.5" />
+                    <line x1="6" y1="0" x2="6" y2="48" stroke="#B29974" stroke-width="1" stroke-opacity="0.55" />
+                    <line x1="12" y1="0" x2="12" y2="48" stroke="#F6EFE2" stroke-width="0.9" stroke-opacity="0.6" />
+                    <line x1="18" y1="0" x2="18" y2="48" stroke="#A68B66" stroke-width="1" stroke-opacity="0.5" />
+                  </pattern>
+                </defs>
+                <rect width="480" height="440" fill="url(#silverThatchFallback)" />
+                <path d="M 0 330 Q 240 280 480 345 L 480 440 L 0 440 Z" fill="#0D2B3E" fill-opacity="0.22" />
+              </svg>
+              <img
+                src="https://i0.wp.com/ecochiccayman.com/wp-content/uploads/2013/03/19973_279827306692_4797833_n.jpg"
+                alt="Traditional Caymanian silver thatch weaving heritage craft"
+                class="absolute inset-0 w-full h-full object-cover block"
+                onerror="this.style.display='none';"
+              />
+            </div>
+
+            <!-- Right Side: 3 Clean Stacked Points -->
+            <ul class="flex-1 list-none p-0 m-0 space-y-6">
+              <li class="bg-white rounded-2xl px-7 py-6 border border-rule text-[21px] leading-[1.45] text-ink">
+                <strong class="font-bold text-teal">Beside Your Team:</strong> Supporting the Managing Director and Campus Lead.
+              </li>
+              <li class="bg-white rounded-2xl px-7 py-6 border border-rule text-[21px] leading-[1.45] text-ink">
+                <strong class="font-bold text-teal">Fractional Department:</strong> Filling the communications and fundraising gap.
+              </li>
+              <li class="bg-white rounded-2xl px-7 py-6 border border-rule text-[21px] leading-[1.45] text-ink">
+                <strong class="font-bold text-teal">Zero Overhead:</strong> Senior island execution without permanent headcount.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 7: CORE CAPABILITIES (3 Equal Cards with Inline SVG Icons)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="7" aria-label="Slide 7 of 11: Core Capabilities">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            CORE CAPABILITIES
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-8 m-0">
+            Where We Add Immediate Value
+          </h2>
+
+          <div class="flex-1 flex items-center justify-center">
+            <div class="grid grid-cols-3 gap-7 w-full">
+              <!-- Card 1 -->
+              <div class="bg-white rounded-2xl p-8 border border-rule flex flex-col justify-start">
+                <div class="w-14 h-14 rounded-xl bg-terracotta/12 flex items-center justify-center mb-6">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D95D39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-[25px] font-bold text-navy mb-3 m-0">
+                  Fundraising &amp; Legacy
+                </h3>
+                <p class="text-[19px] leading-[1.45] text-slate m-0">
+                  Corporate heritage workshops funding growth.
+                </p>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="bg-white rounded-2xl p-8 border border-rule flex flex-col justify-start">
+                <div class="w-14 h-14 rounded-xl bg-teal/12 flex items-center justify-center mb-6">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 11 18-5v12L3 14v-3z" />
+                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-[25px] font-bold text-navy mb-3 m-0">
+                  Outsourced Comms
+                </h3>
+                <p class="text-[19px] leading-[1.45] text-slate m-0">
+                  Fractional marketing team delivery.
+                </p>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="bg-white rounded-2xl p-8 border border-rule flex flex-col justify-start">
+                <div class="w-14 h-14 rounded-xl bg-teal/12 flex items-center justify-center mb-6">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18" />
+                    <path d="m19 9-5 5-4-4-3 3" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-[25px] font-bold text-navy mb-3 m-0">
+                  Impact &amp; AI Tools
+                </h3>
+                <p class="text-[19px] leading-[1.45] text-slate m-0">
+                  Measurable ROI for every stakeholder.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 8: PROOF OF RIGOR (2x2 Grid with Crisp Inline SVG Icons + Strip)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="8" aria-label="Slide 8 of 11: Proof of Rigor">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-terracotta mb-2 m-0">
+            PROOF OF RIGOR
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-7 m-0">
+            Immediate Digital Quick Wins
+          </h2>
+
+          <div class="flex-1 flex flex-col justify-center gap-6">
+            <!-- 2x2 Grid with Inline SVG Icons -->
+            <div class="grid grid-cols-2 gap-6">
+              <!-- Card 1: Credit Card Icon -->
+              <div class="bg-white rounded-2xl p-6 border border-rule flex items-center gap-5">
+                <div class="w-14 h-14 rounded-xl bg-terracotta/12 flex items-center justify-center shrink-0">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D95D39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="14" x="2" y="5" rx="2" />
+                    <line x1="2" x2="22" y1="10" y2="10" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-[22px] font-bold text-navy mb-1 m-0">
+                    Cayman Card Giving
+                  </h3>
+                  <p class="text-[18px] text-slate m-0">
+                    Fygaro links replace email inquiries.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card 2: Map Pin Icon -->
+              <div class="bg-white rounded-2xl p-6 border border-rule flex items-center gap-5">
+                <div class="w-14 h-14 rounded-xl bg-teal/12 flex items-center justify-center shrink-0">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-[22px] font-bold text-navy mb-1 m-0">
+                    Festival Discovery
+                  </h3>
+                  <p class="text-[18px] text-slate m-0">
+                    Publish Gimistory location maps.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card 3: Upload / Sparkle Icon -->
+              <div class="bg-white rounded-2xl p-6 border border-rule flex items-center gap-5">
+                <div class="w-14 h-14 rounded-xl bg-teal/12 flex items-center justify-center shrink-0">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" x2="12" y1="3" y2="15" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-[22px] font-bold text-navy mb-1 m-0">
+                    Artist Funnel
+                  </h3>
+                  <p class="text-[18px] text-slate m-0">
+                    Launch online Cayfest applications.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card 4: Layers / Compass Icon -->
+              <div class="bg-white rounded-2xl p-6 border border-rule flex items-center gap-5">
+                <div class="w-14 h-14 rounded-xl bg-terracotta/12 flex items-center justify-center shrink-0">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D95D39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-[22px] font-bold text-navy mb-1 m-0">
+                    Unified Brand Story
+                  </h3>
+                  <p class="text-[18px] text-slate m-0">
+                    Align Harquail with National Gallery.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Horizontal Giving Path Strip -->
+            <div class="bg-white rounded-2xl px-7 py-5 border border-rule flex flex-row items-center justify-between gap-3">
+              <span class="text-[13px] font-bold tracking-[0.14em] uppercase text-terracotta shrink-0">
+                GIVING PATH:
+              </span>
+              <span class="text-[17px] font-semibold text-ink">
+                <strong class="text-teal">1.</strong> Quick Payment Links
+              </span>
+              <span class="text-[17px] font-bold text-slate" aria-hidden="true">&rarr;</span>
+              <span class="text-[17px] font-semibold text-ink">
+                <strong class="text-teal">2.</strong> Native Website Checkout
+              </span>
+              <span class="text-[17px] font-bold text-slate" aria-hidden="true">&rarr;</span>
+              <span class="text-[17px] font-semibold text-ink">
+                <strong class="text-teal">3.</strong> US Tax-Deductible Giving <span class="font-normal text-slate">(Optional)</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 9: WHERE WE START UNDER NDA (3 Numbered Phase Cards + Deliverables)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="9" aria-label="Slide 9 of 11: Where We Start Under NDA">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            WHERE WE START UNDER NDA
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-7 m-0">
+            The 6-Week Discovery Assessment
+          </h2>
+
+          <div class="flex-1 flex flex-col justify-center gap-8">
+            <div class="grid grid-cols-3 gap-7">
+              <!-- Phase 1 -->
+              <div class="bg-white rounded-2xl p-7 border border-rule">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="w-10 h-10 rounded-full bg-teal text-white font-bold text-[17px] flex items-center justify-center">
+                    1
+                  </span>
+                  <span class="text-[13px] font-bold tracking-[0.14em] uppercase text-terracotta">
+                    WEEKS 1-2
+                  </span>
+                </div>
+                <h3 class="font-serif text-[23px] font-bold text-navy mb-2 m-0">
+                  Kickoff &amp; Alignment
+                </h3>
+                <p class="text-[18px] leading-[1.45] text-slate m-0">
+                  NDA, document review, leadership interviews.
+                </p>
+              </div>
+
+              <!-- Phase 2 -->
+              <div class="bg-white rounded-2xl p-7 border border-rule">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="w-10 h-10 rounded-full bg-teal text-white font-bold text-[17px] flex items-center justify-center">
+                    2
+                  </span>
+                  <span class="text-[13px] font-bold tracking-[0.14em] uppercase text-terracotta">
+                    WEEKS 3-4
+                  </span>
+                </div>
+                <h3 class="font-serif text-[23px] font-bold text-navy mb-2 m-0">
+                  Field &amp; Venue Audit
+                </h3>
+                <p class="text-[18px] leading-[1.45] text-slate m-0">
+                  Stakeholder input, venue walkthrough, digital audit.
+                </p>
+              </div>
+
+              <!-- Phase 3 -->
+              <div class="bg-white rounded-2xl p-7 border border-rule">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="w-10 h-10 rounded-full bg-terracotta text-white font-bold text-[17px] flex items-center justify-center">
+                    3
+                  </span>
+                  <span class="text-[13px] font-bold tracking-[0.14em] uppercase text-terracotta">
+                    WEEKS 5-6
+                  </span>
+                </div>
+                <h3 class="font-serif text-[23px] font-bold text-navy mb-2 m-0">
+                  Board Readout
+                </h3>
+                <p class="text-[18px] leading-[1.45] text-slate m-0">
+                  Prioritized 12-month action plan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Deliverables Bar -->
+            <div class="bg-white rounded-2xl px-8 py-5 border border-rule grid grid-cols-3 gap-6 items-center">
+              <p class="text-[18px] font-semibold text-ink m-0">
+                <strong class="font-bold text-teal">Deliverable 1:</strong> Written Diagnostic
+              </p>
+              <p class="text-[18px] font-semibold text-ink m-0">
+                <strong class="font-bold text-teal">Deliverable 2:</strong> 12-Month Roadmap
+              </p>
+              <p class="text-[18px] font-semibold text-ink m-0">
+                <strong class="font-bold text-terracotta">Deliverable 3:</strong> Quick-Win Checklist
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 10: ROOTS & TIDES GOVERNANCE (Borderless Flexbox Rows)
+             =================================================================== -->
+        <section class="slide bg-cream text-navy flex flex-col px-16 py-12" data-slide="10" aria-label="Slide 10 of 11: Roots and Tides Governance">
+          <p class="text-[13px] font-bold tracking-[0.18em] uppercase text-teal mb-2 m-0">
+            ROOTS &amp; TIDES GOVERNANCE
+          </p>
+          <h2 class="font-serif text-[40px] font-bold text-navy tracking-[-0.015em] mb-7 m-0">
+            Simple, Transparent Terms
+          </h2>
+
+          <div class="flex-1 flex items-center w-full">
+            <div class="w-full bg-white rounded-2xl px-8 py-4 border border-rule flex flex-col">
+              <!-- Header Row -->
+              <div class="flex flex-row items-center py-4 border-b-2 border-teal">
+                <span class="w-[24%] text-[13px] font-bold tracking-[0.14em] uppercase text-teal">
+                  Area
+                </span>
+                <span class="w-[44%] text-[13px] font-bold tracking-[0.14em] uppercase text-teal">
+                  Commitment
+                </span>
+                <span class="w-[32%] text-[13px] font-bold tracking-[0.14em] uppercase text-teal">
+                  Why It Matters
+                </span>
+              </div>
+
+              <!-- Row 1 -->
+              <div class="flex flex-row items-center py-5 border-b border-rule/80">
+                <span class="w-[24%] text-[20px] font-bold text-navy">
+                  Team &amp; Roots
+                </span>
+                <span class="w-[44%] text-[20px] text-slate">
+                  Senior Cayman team, global resources
+                </span>
+                <span class="w-[32%] text-[20px] font-semibold text-teal">
+                  Local context &amp; global resources
+                </span>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="flex flex-row items-center py-5 border-b border-rule/80">
+                <span class="w-[24%] text-[20px] font-bold text-navy">
+                  Investment
+                </span>
+                <span class="w-[44%] text-[20px] text-slate">
+                  Fixed fee agreed upfront
+                </span>
+                <span class="w-[32%] text-[20px] font-semibold text-teal">
+                  Ongoing obligation determined after Phase 1
+                </span>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="flex flex-row items-center py-5 border-b border-rule/80">
+                <span class="w-[24%] text-[20px] font-bold text-navy">
+                  In Scope
+                </span>
+                <span class="w-[44%] text-[20px] text-slate">
+                  Marketing, fundraising, comms, AI readiness
+                </span>
+                <span class="w-[32%] text-[20px] font-semibold text-teal">
+                  Diagnoses the gap &amp; maps the fix
+                </span>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="flex flex-row items-center py-5">
+                <span class="w-[24%] text-[20px] font-bold text-terracotta">
+                  Out of Scope
+                </span>
+                <span class="w-[44%] text-[20px] text-slate">
+                  Architecture, construction, legal, accounting
+                </span>
+                <span class="w-[32%] text-[20px] font-semibold text-terracotta">
+                  Referred to specialists
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 11: NEXT STEPS (Dark Navy Closing + 3-Step Flow + Contact Cards)
+             =================================================================== -->
+        <section class="slide bg-navy text-cream flex flex-col items-center justify-center text-center px-16 py-14" data-slide="11" aria-label="Slide 11 of 11: Next Steps">
+          <p class="text-[14px] font-bold tracking-[0.2em] uppercase text-[#7EC4D0] mb-4 m-0">
+            NEXT STEPS
+          </p>
+          <h2 class="font-serif text-[56px] font-bold text-cream leading-[1.1] tracking-[-0.02em] max-w-[900px] mb-8 m-0">
+            Let&apos;s Build Your Campus Case
+          </h2>
+
+          <!-- Horizontal 3-Step Flow -->
+          <div class="flex flex-row items-center justify-center gap-4 text-[21px] font-medium text-[#B8DAE2] mb-10">
+            <span>1. Book Intro Call</span>
+            <span class="text-terracotta font-bold" aria-hidden="true">&rarr;</span>
+            <span>2. Agree Scope &amp; NDA</span>
+            <span class="text-terracotta font-bold" aria-hidden="true">&rarr;</span>
+            <span>3. Start 6-Week Discovery</span>
+          </div>
+
+          <div class="w-16 h-[3px] bg-terracotta rounded-full mb-10"></div>
+
+          <!-- Clean Contact Footer Cards -->
+          <div class="grid grid-cols-2 gap-6 w-full max-w-[760px]">
+            <div class="bg-white/10 border border-white/15 rounded-2xl px-7 py-5 text-left">
+              <p class="text-[20px] font-semibold text-cream mb-1 m-0">
+                Josh Eisenman
+              </p>
+              <p class="text-[16px] text-[#B8DAE2] m-0">
+                josh@rootsandtidescayman.com
+              </p>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl px-7 py-5 text-left">
+              <p class="text-[20px] font-semibold text-cream mb-1 m-0">
+                Trina Savage
+              </p>
+              <p class="text-[16px] text-[#B8DAE2] m-0">
+                trina@rootsandtidescayman.com
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Control Bar -->
+    <nav
+      aria-label="Slide Navigation"
+      class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-navy/95 text-cream px-3.5 py-2 rounded-full shadow-xl border border-white/15"
+    >
+      <button
+        id="btn-prev"
+        type="button"
+        aria-label="Previous slide"
+        class="px-3.5 py-1.5 rounded-full text-sm font-medium text-cream/90 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+      >
+        &larr; Prev
+      </button>
+
+      <span
+        id="slide-indicator"
+        class="px-3 text-xs font-semibold tracking-wider uppercase text-[#B8DAE2] select-none min-w-[78px] text-center"
+      >
+        1 / 11
+      </span>
+
+      <button
+        id="btn-next"
+        type="button"
+        aria-label="Next slide"
+        class="px-3.5 py-1.5 rounded-full text-sm font-medium text-cream/90 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+      >
+        Next &rarr;
+      </button>
+
+      <div class="w-px h-4 bg-white/15 mx-0.5"></div>
+
+      <button
+        id="btn-overview"
+        type="button"
+        aria-expanded="false"
+        aria-controls="overview-drawer"
+        class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-terracotta text-white hover:opacity-95 transition cursor-pointer"
+      >
+        Grid
+      </button>
+    </nav>
+  </main>
+
+  <!-- Overview Grid Modal Drawer -->
+  <div
+    id="overview-drawer"
+    class="fixed inset-0 z-40 bg-navy/85 hidden flex-col p-6 md:p-10"
+    role="dialog"
+    aria-modal="true"
+    aria-label="All Slides Overview"
+  >
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between mb-6">
+      <div>
+        <p class="text-xs font-bold tracking-[0.18em] uppercase text-[#7EC4D0] m-0">
+          ROOTS &amp; TIDES &middot; CNCF PROPOSAL
+        </p>
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-cream m-0 mt-1">
+          All 11 Slides
+        </h2>
+      </div>
+      <button
+        id="btn-close-overview"
+        type="button"
+        class="px-4 py-2 rounded-full text-sm font-semibold bg-cream text-navy hover:bg-white transition cursor-pointer"
+      >
+        Close &times;
+      </button>
+    </div>
+
+    <div id="overview-scroll" class="max-w-6xl w-full mx-auto flex-1 overflow-y-auto pr-1">
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-6"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        const stage = document.getElementById('stage');
+        const viewportFrame = document.getElementById('viewport-frame');
+        const scaler = document.getElementById('slide-scaler');
+        const indicator = document.getElementById('slide-indicator');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnOverview = document.getElementById('btn-overview');
+        const btnCloseOverview = document.getElementById('btn-close-overview');
+        const overviewDrawer = document.getElementById('overview-drawer');
+        const overviewGrid = document.getElementById('overview-grid');
+
+        const slideTitles = [
+          'The National Cultural Campus',
+          'The 2027 Strategic Inflection Point',
+          'Programming Momentum Is Real',
+          'Programming Outgrew the Funding Model',
+          'Campus Ambition vs. Reality',
+          'Built to Support Your Leadership',
+          'Where We Add Immediate Value',
+          'Immediate Digital Quick Wins',
+          'The 6-Week Discovery Assessment',
+          'Simple, Transparent Terms',
+          'Let\'s Build Your Campus Case'
+        ];
+
+        let currentIndex = 0;
+
+        // Scale the 1280x720 16:9 canvas cleanly to fit any viewport without clipping
+        function updateScale() {
+          if (!stage || !viewportFrame || !scaler) return;
+          const availW = Math.max(240, (stage.clientWidth || window.innerWidth) - 28);
+          const availH = Math.max(160, (stage.clientHeight || window.innerHeight) - 92);
+          const scale = Math.min(availW / 1280, availH / 720);
+
+          viewportFrame.style.width = `${Math.round(1280 * scale)}px`;
+          viewportFrame.style.height = `${Math.round(720 * scale)}px`;
+          scaler.style.transform = `scale(${scale})`;
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderOverview() {
+          overviewGrid.innerHTML = '';
+          slides.forEach((slide, idx) => {
+            const isDark = slide.classList.contains('bg-navy');
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = `overview-thumb text-left p-5 flex flex-col justify-between border-2 cursor-pointer ${
+              isDark ? 'bg-navy text-cream' : 'bg-cream text-navy'
+            } ${idx === currentIndex ? 'border-terracotta ring-2 ring-terracotta/50' : 'border-white/15 hover:border-white/40'}`;
+
+            const eyebrow = slide.querySelector('p')?.textContent?.trim() || `SLIDE ${idx + 1}`;
+            const heading = slideTitles[idx];
+
+            card.innerHTML = `
+              <div class="flex items-center justify-between w-full">
+                <span class="text-[11px] font-bold tracking-[0.14em] uppercase ${isDark ? 'text-[#7EC4D0]' : 'text-teal'}">
+                  ${String(idx + 1).padStart(2, '0')} &middot; ${escapeHtml(eyebrow)}
+                </span>
+              </div>
+              <div class="font-serif text-lg font-bold leading-snug mt-auto">
+                ${escapeHtml(heading)}
+              </div>
+            `;
+
+            card.addEventListener('click', () => {
+              goToSlide(idx);
+              closeOverview();
+            });
+
+            overviewGrid.appendChild(card);
+          });
+        }
+
+        function goToSlide(index) {
+          if (index < 0 || index >= totalSlides) return;
+          currentIndex = index;
+
+          slides.forEach((slide, idx) => {
+            slide.classList.toggle('is-active', idx === currentIndex);
+          });
+
+          indicator.textContent = `${currentIndex + 1} / ${totalSlides}`;
+          btnPrev.disabled = currentIndex === 0;
+          btnNext.disabled = currentIndex === totalSlides - 1;
+
+          if (!overviewDrawer.classList.contains('hidden')) {
+            renderOverview();
+          }
+        }
+
+        function openOverview() {
+          renderOverview();
+          overviewDrawer.classList.remove('hidden');
+          overviewDrawer.classList.add('flex');
+          btnOverview.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeOverview() {
+          overviewDrawer.classList.add('hidden');
+          overviewDrawer.classList.remove('flex');
+          btnOverview.setAttribute('aria-expanded', 'false');
+        }
+
+        btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+        btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+        btnOverview.addEventListener('click', openOverview);
+        btnCloseOverview.addEventListener('click', closeOverview);
+
+        overviewDrawer.addEventListener('click', (e) => {
+          if (e.target === overviewDrawer) closeOverview();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !overviewDrawer.classList.contains('hidden')) {
+            closeOverview();
+            return;
+          }
+          if (!overviewDrawer.classList.contains('hidden')) return;
+
+          if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            e.preventDefault();
+            goToSlide(currentIndex + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            goToSlide(currentIndex - 1);
+          }
+        });
+
+        // Touch swipe support for mobile and tablet review
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        stage.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length === 0) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || e.changedTouches.length === 0) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) goToSlide(currentIndex + 1);
+            else goToSlide(currentIndex - 1);
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', updateScale);
+        window.addEventListener('DOMContentLoaded', () => {
+          updateScale();
+          goToSlide(0);
+        });
+        updateScale();
+        goToSlide(0);
+      } catch (err) {
+        console.error('Presentation initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
